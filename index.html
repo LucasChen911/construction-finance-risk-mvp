@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>工程融资风控工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">建</div>
+          <div>
+            <h1>工程融资风控工作台</h1>
+            <p>现金流测算 · 融资评估 · 自动报告</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#overview">总览</a>
+          <a href="#project">项目资料</a>
+          <a href="#cashflow">现金流</a>
+          <a href="#risk">风险评分</a>
+          <a href="#report">报告</a>
+        </nav>
+        <div class="side-panel">
+          <span>产品版本</span>
+          <strong>MVP 0.1</strong>
+          <p>适合用于早期客户访谈、单项目融资测算和报告交付。</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="topbar">
+          <div>
+            <span class="eyebrow">Architecture MVP</span>
+            <h2>建筑工程项目融资与经营风险评估</h2>
+          </div>
+          <div class="actions">
+            <button id="loadSample" class="button secondary">载入示例</button>
+            <button id="saveProject" class="button secondary">保存项目</button>
+            <button id="serverReport" class="button secondary">生成报告文件</button>
+            <button id="printReport" class="button primary">打印报告</button>
+          </div>
+        </section>
+
+        <section class="ops-bar">
+          <label>
+            已保存项目
+            <select id="projectPicker">
+              <option value="">当前草稿</option>
+            </select>
+          </label>
+          <label>
+            合同/预算/回款附件
+            <input id="fileUpload" type="file" />
+          </label>
+          <div class="status-box">
+            <span>后端状态</span>
+            <strong id="backendStatus">检测中</strong>
+            <p id="backendNote">打开本地服务后可保存项目、上传附件和生成报告文件。</p>
+          </div>
+        </section>
+
+        <section id="overview" class="metric-grid">
+          <article class="metric">
+            <span>风险等级</span>
+            <strong id="riskLevel">-</strong>
+            <p id="riskSummary">等待测算</p>
+          </article>
+          <article class="metric">
+            <span>综合评分</span>
+            <strong id="totalScore">-</strong>
+            <p>项目真实性、回款、成本、融资、现金流五维评分</p>
+          </article>
+          <article class="metric">
+            <span>垫资峰值</span>
+            <strong id="peakGap">-</strong>
+            <p>按付款节点和成本节奏测算</p>
+          </article>
+          <article class="metric">
+            <span>建议融资额</span>
+            <strong id="financeNeed">-</strong>
+            <p id="financeType">待判断</p>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="panel input-panel" id="project">
+            <div class="panel-head">
+              <h3>项目资料</h3>
+              <span>输入核心合同与经营参数</span>
+            </div>
+            <form id="projectForm" class="form-grid">
+              <label>
+                项目名称
+                <input name="id" type="hidden" />
+                <input name="projectName" value="华东产业园二期厂房施工项目" />
+              </label>
+              <label>
+                业主单位
+                <input name="owner" value="华东智造产业园发展有限公司" />
+              </label>
+              <label>
+                施工企业
+                <input name="contractor" value="某建筑工程有限公司" />
+              </label>
+              <label>
+                工程类型
+                <select name="projectType">
+                  <option>房建工程</option>
+                  <option>市政工程</option>
+                  <option>园区基础设施</option>
+                  <option>装饰装修</option>
+                  <option>机电安装</option>
+                </select>
+              </label>
+              <label>
+                合同金额（万元）
+                <input name="contractAmount" type="number" min="0" step="10" value="8200" />
+              </label>
+              <label>
+                施工周期（月）
+                <input name="duration" type="number" min="1" step="1" value="12" />
+              </label>
+              <label>
+                预付款比例（%）
+                <input name="advanceRatio" type="number" min="0" max="100" step="1" value="10" />
+              </label>
+              <label>
+                进度款比例（%）
+                <input name="progressRatio" type="number" min="0" max="100" step="1" value="70" />
+              </label>
+              <label>
+                结算款比例（%）
+                <input name="settlementRatio" type="number" min="0" max="100" step="1" value="15" />
+              </label>
+              <label>
+                质保金比例（%）
+                <input name="retentionRatio" type="number" min="0" max="100" step="1" value="5" />
+              </label>
+              <label>
+                综合成本率（%）
+                <input name="costRatio" type="number" min="0" max="100" step="1" value="84" />
+              </label>
+              <label>
+                回款延迟（月）
+                <input name="delayMonths" type="number" min="0" max="12" step="1" value="2" />
+              </label>
+              <label>
+                业主信用
+                <select name="ownerCredit">
+                  <option value="90">国企/平台信用强</option>
+                  <option value="78" selected>区域平台信用中等</option>
+                  <option value="62">民企或弱信用主体</option>
+                  <option value="45">存在明显债务压力</option>
+                </select>
+              </label>
+              <label>
+                应收确权质量
+                <select name="receivableQuality">
+                  <option value="90">合同、验收、确权完整</option>
+                  <option value="76" selected>资料较完整，少量缺口</option>
+                  <option value="58">确权资料不完整</option>
+                  <option value="42">争议较多，难融资</option>
+                </select>
+              </label>
+            </form>
+          </div>
+
+          <div class="panel" id="cashflow">
+            <div class="panel-head">
+              <h3>现金流测算</h3>
+              <span>月度收入、成本、累计资金缺口</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="cashflowChart" width="900" height="320"></canvas>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>月份</th>
+                    <th>预计收入</th>
+                    <th>预计成本</th>
+                    <th>净现金流</th>
+                    <th>累计缺口</th>
+                  </tr>
+                </thead>
+                <tbody id="cashflowRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <div class="panel" id="risk">
+            <div class="panel-head">
+              <h3>五维风险评分</h3>
+              <span>可解释规则模型，便于客户沟通</span>
+            </div>
+            <div id="riskBars" class="risk-bars"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>融资建议</h3>
+              <span>自动匹配授信、保理和经营周转方案</span>
+            </div>
+            <div id="recommendations" class="recommendations"></div>
+          </div>
+        </section>
+
+        <section class="panel report-panel" id="report">
+          <div class="panel-head">
+            <h3>自动化报告预览</h3>
+            <span>可直接打印为 PDF 或复制为交付报告</span>
+          </div>
+          <article id="reportContent" class="report-content"></article>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
